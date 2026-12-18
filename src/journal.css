@@ -1,12 +1,13 @@
 /* ===== journal ===== */
-header{align-items:flex-start}
-#hb{order:5;flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.ctl{flex-direction:row!important}
+header{display:grid!important;grid-template-columns:1fr auto;align-items:start}
+header h1{grid-column:1;grid-row:1}
+header .ctl{grid-column:2;grid-row:1/3}
+#hb{grid-column:1;grid-row:2;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px}
 #vsw{display:flex;gap:0;width:max-content;max-width:100%;background:var(--btn);border:1px solid var(--line);border-radius:999px;padding:3px}
-#vsw button{border:0;background:none;min-height:38px;display:flex;align-items:center;gap:6px;padding:0 14px;font-weight:600}
+#vsw button{border:0;background:none;min-height:38px;display:flex;align-items:center;gap:6px;padding:0 14px;font-weight:600;white-space:nowrap}
 #vsw button[aria-selected=true]{background:var(--ink);color:var(--bg)}
 #dchip{min-height:34px;font-size:14px;font-weight:600;background:var(--pop);box-shadow:0 2px 8px rgb(0 0 0/.08);padding:0 14px;margin-top:2px}
-body[data-view=cal] #dchip{display:none}
+#dchip{display:none!important}
 body[data-view=cal] #w,body[data-view=cal] #zoom,body[data-view=cal] #ib,body[data-view=cal] #cmb,body[data-view=cal] #card{display:none!important}
 body:not([data-view=cal]) #cal{display:none}
 #cmb{position:absolute;right:64px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2;padding:0;width:44px;display:grid;place-items:center;background:var(--pop);box-shadow:0 2px 8px rgb(0 0 0/.08)}
@@ -124,3 +125,7 @@ body.cov #cover{display:block}
 body.locked header,body.locked #stage{visibility:hidden}
 
 body[data-view=cal] header{background:var(--bg);padding-bottom:8px}
+/* view change slides in from the swipe direction */
+body.vtr[data-dir=l] #stage>#w,body.vtr[data-dir=r] #cal{animation:vin .3s cubic-bezier(.3,.8,.3,1)}
+body.vtr[data-dir=l] #stage>#w{--vx:40px}body.vtr[data-dir=r] #cal{--vx:-40px}
+@keyframes vin{from{transform:translateX(var(--vx));opacity:.3}}

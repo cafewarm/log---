@@ -1,6 +1,6 @@
 // Bump VERSION on every change to index.html → users see "New version · Reload".
 // Only the app's own files are cached. Journal data never passes through here: it lives encrypted in IndexedDB.
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = 'journal-' + VERSION;
 const CORE = ['./', './index.html', './manifest.json', './icon.svg', './icon-180.png', './icon-512.png',
   './fonts/figtree-latin-400-normal.woff2', './fonts/figtree-latin-600-normal.woff2', './fonts/figtree-latin-700-normal.woff2'];

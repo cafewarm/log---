@@ -136,10 +136,10 @@ const calEl=document.createElement('section');calEl.id='cal';document.getElement
 const cmb=document.createElement('button');cmb.id='cmb';cmb.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H10l-4.5 3.5V16H4z"/><path d="M8 9.5h8M8 12.5h5" stroke-linecap="round"/></svg><i></i>';
 document.getElementById('stage').appendChild(cmb);cmb.addEventListener('click',()=>openSheet('cmt'));
 function syncCmb(){const n=D?marks(selDay).length:0;cmb.querySelector('i').textContent=n||'';cmb.classList.toggle('has',n>0)}
-function setView(v){view=v;store.set('lg-view',v);document.body.dataset.view=v;vsw.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.v===v)));
+function setView(v){const pv=view;view=v;document.body.dataset.dir=v==='wheel'?'l':'r';if(pv!==v)document.body.classList.remove('vtr'),void document.body.offsetWidth,document.body.classList.add('vtr');store.set('lg-view',v);document.body.dataset.view=v;vsw.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.v===v)));
  if(v==='cal'){card.hidden=true;open=null;renderCal()}else{renderMarks();syncCmb();requestAnimationFrame(fit);if(infoOn&&sel!==null)show(sel)}
  labelsJ()}
-function labelsJ(){vsw.querySelector('[data-v=cal] span').textContent=jt('cal');vsw.querySelector('[data-v=wheel] span').textContent=jt('wheel');
+function labelsJ(){vsw.querySelector('[data-v=cal] span').textContent=selDay===dkey(new Date())?jt('today'):fmtD(selDay);vsw.querySelector('[data-v=cal]').setAttribute('aria-label',jt('cal')+': '+fmtD(selDay,{dateStyle:'full'}));vsw.querySelector('[data-v=wheel] span').textContent='Feels';
  dchip.querySelector('span').textContent=(selDay===dkey(new Date())?jt('today')+' · ':'')+fmtD(selDay);dchip.setAttribute('aria-label',jt('cal')+': '+fmtD(selDay,{dateStyle:'full'}));
  cmb.setAttribute('aria-label',jt('cmt'));cmb.title=jt('cmt')}
 
@@ -167,7 +167,13 @@ calEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retu
  if(c==='pm'||c==='nm'){calM=new Date(calM.getFullYear(),calM.getMonth()+(c==='pm'?-1:1),1);renderCal()}
  else if(c==='col'){showCol=!showCol;store.set('lg-col',showCol?'1':'0');renderCal()}
  else if(c==='viz')openSheet('viz');else if(c==='open')openSheet('day')});
-(()=>{let x0=null,y0=0;calEl.addEventListener('pointerdown',e=>{if(e.target.closest('.grid')){x0=e.clientX;y0=e.clientY}});calEl.addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){calM=new Date(calM.getFullYear(),calM.getMonth()+(dx<0?1:-1),1);renderCal()}})})();
+(()=>{let sw=null;const isH=(dx,dy)=>Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6;
+ addEventListener('touchstart',e=>{if(locked||!sh.hidden||e.touches.length>1){sw=null;return}const t=e.touches[0],inHdr=!!e.target.closest('header'),edge=t.clientX<28;
+  sw=(view==='cal'&&!e.target.closest('header'))||(view==='wheel'&&(edge||inHdr))?{x:t.clientX,y:t.clientY,t:Date.now()}:null},{passive:true});
+ addEventListener('touchend',e=>{if(!sw)return;const t=e.changedTouches[0],dx=t.clientX-sw.x,dy=t.clientY-sw.y,q=Date.now()-sw.t<700;sw=null;if(!q||!isH(dx,dy))return;
+  if(view==='cal'&&dx<0)setView('wheel');else if(view==='wheel'&&dx>0)setView('cal')},{passive:true});
+ // mouse / trackpad: same gesture in the calendar
+ let mx=null;calEl.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')mx={x:e.clientX,y:e.clientY}});calEl.addEventListener('pointerup',e=>{if(!mx)return;const dx=e.clientX-mx.x,dy=e.clientY-mx.y;mx=null;if(isH(dx,dy)&&dx<0)setView('wheel')})})();
 function setDay(k){selDay=k;const d=kdate(k);calM=new Date(d.getFullYear(),d.getMonth(),1);renderMarks();syncCmb();labelsJ();if(view==='cal')renderCal();if(open!==null)show(open)}
 
 /* ---------- sheets: day, comments, overview, security ---------- */
