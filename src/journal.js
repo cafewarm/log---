@@ -1,9 +1,9 @@
 /* ================= JOURNAL ================= */
 const J={
-sv:{pat:'Mönster',find:'Sök',findPh:'Sök i kommentarer, anteckningar, känslor…',fam:'Känslofamilj',feelF:'Känsla',noRes:'Inga träffar',r30:'30 dagar',r90:'90 dagar',r365:'År',rAll:'Allt',wdays:'Veckodagar',together:'Ofta tillsammans',famMonth:'Familjer per månad',avgStr:'Genomsnittlig styrka',fewData:'För lite data än – logga några dagar till.',bakT:'Senaste säkerhetskopian är över 30 dagar gammal.',bakNever:'Du har ingen säkerhetskopia än.',bakNow:'Säkerhetskopiera',later:'Senare',clear:'Rensa',app:'Känslodagbok',cal:'Kalender',wheel:'Hjul',colors:'Färger',viz:'Översikt',today:'Idag',open:'Öppna',none:'Inga känslor loggade',feel:n=>n===1?'1 känsla':n+' känslor',
+sv:{mood:'Dagsform',moodL:['Mycket dåligt','Dåligt','Okej','Bra','Mycket bra'],moodT:'Dagsform',moodEmpty:'Ingen dagsform loggad det här året.',avg7:'7-dagars snitt',orph:'finns inte längre i hjulet',strP:p=>'Styrka '+p+' %',pat:'Mönster',find:'Sök',findPh:'Sök i kommentarer, anteckningar, känslor…',fam:'Känslofamilj',feelF:'Känsla',noRes:'Inga träffar',r30:'30 dagar',r90:'90 dagar',r365:'År',rAll:'Allt',wdays:'Veckodagar',together:'Ofta tillsammans',famMonth:'Familjer per månad',avgStr:'Genomsnittlig styrka',fewData:'För lite data än – logga några dagar till.',bakT:'Senaste säkerhetskopian är över 30 dagar gammal.',bakNever:'Du har ingen säkerhetskopia än.',bakNow:'Säkerhetskopiera',later:'Senare',clear:'Rensa',app:'Känslodagbok',cal:'Kalender',wheel:'Hjul',colors:'Färger',viz:'Översikt',today:'Idag',open:'Öppna',none:'Inga känslor loggade',feel:n=>n===1?'1 känsla':n+' känslor',
  mark:'Markera för dagen',unmark:'Ta bort markering',marked:d=>'Markerad för '+d,unmarked:'Markering borttagen',undo:'Ångra',
  cmt:'Kommentarer',cmtPh:'Kommentar (valfritt)',str:'Styrka',noMarks:'Inga markerade känslor för den här dagen. Håll fingret på en känsla i hjulet för att markera den.',
- note:'Dagens anteckning',notePh:'Hur var dagen? (valfritt)',toWheel:'Redigera i hjulet',remove:'Ta bort',close:'Stäng',prevD:'Föregående dag',nextD:'Nästa dag',prevM:'Föregående månad',nextM:'Nästa månad',
+ note:'Dagens anteckning',notePh:'Hur var dagen? (valfritt)',toWheel:'Till hjulet',remove:'Ta bort',close:'Stäng',prevD:'Föregående dag',nextD:'Nästa dag',prevM:'Föregående månad',nextM:'Nästa månad',
  year:'År',spiral:'Spiral',freq:'Oftast',vizEmpty:'Inget loggat ännu det här året.',days:n=>n===1?'1 dag':n+' dagar',
  sec:'Säkerhet & data',lockNow:'Lås nu',
  setupT:'Välkommen',setupP:'Dagboken sparas bara på den här enheten, krypterad med ditt lösenord. Ingen – inte heller vi – kan läsa den utan lösenordet.',
@@ -18,10 +18,10 @@ sv:{pat:'Mönster',find:'Sök',findPh:'Sök i kommentarer, anteckningar, känslo
  store:'Lagring',persOk:'Skyddad mot automatisk radering',persNo:'Webbläsaren kan radera data vid platsbrist',inst:'Tips: lägg till på hemskärmen – annars kan Safari radera data efter 7 dagar utan besök.',
  del:'Radera allt',delQ:'Allt raderas permanent från den här enheten. Tryck igen för att bekräfta.',delOk:'Raderat',
  ok:'OK',cancel:'Avbryt',busy:'…'},
-en:{pat:'Patterns',find:'Search',findPh:'Search comments, notes, feelings…',fam:'Feeling family',feelF:'Feeling',noRes:'No matches',r30:'30 days',r90:'90 days',r365:'Year',rAll:'All',wdays:'Weekdays',together:'Often together',famMonth:'Families per month',avgStr:'Average intensity',fewData:'Not enough data yet – log a few more days.',bakT:'Your last backup is more than 30 days old.',bakNever:'You don’t have a backup yet.',bakNow:'Back up',later:'Later',clear:'Clear',app:'Feelings journal',cal:'Calendar',wheel:'Wheel',colors:'Colours',viz:'Overview',today:'Today',open:'Open',none:'No feelings logged',feel:n=>n===1?'1 feeling':n+' feelings',
+en:{mood:'Mood',moodL:['Very bad','Bad','Okay','Good','Very good'],moodT:'Mood',moodEmpty:'No mood logged this year.',avg7:'7-day average',orph:'no longer on the wheel',strP:p=>'Intensity '+p+' %',pat:'Patterns',find:'Search',findPh:'Search comments, notes, feelings…',fam:'Feeling family',feelF:'Feeling',noRes:'No matches',r30:'30 days',r90:'90 days',r365:'Year',rAll:'All',wdays:'Weekdays',together:'Often together',famMonth:'Families per month',avgStr:'Average intensity',fewData:'Not enough data yet – log a few more days.',bakT:'Your last backup is more than 30 days old.',bakNever:'You don’t have a backup yet.',bakNow:'Back up',later:'Later',clear:'Clear',app:'Feelings journal',cal:'Calendar',wheel:'Wheel',colors:'Colours',viz:'Overview',today:'Today',open:'Open',none:'No feelings logged',feel:n=>n===1?'1 feeling':n+' feelings',
  mark:'Mark for this day',unmark:'Remove mark',marked:d=>'Marked for '+d,unmarked:'Mark removed',undo:'Undo',
  cmt:'Comments',cmtPh:'Comment (optional)',str:'Intensity',noMarks:'No feelings marked for this day. Press and hold a feeling on the wheel to mark it.',
- note:'Note for the day',notePh:'How was the day? (optional)',toWheel:'Edit on the wheel',remove:'Remove',close:'Close',prevD:'Previous day',nextD:'Next day',prevM:'Previous month',nextM:'Next month',
+ note:'Note for the day',notePh:'How was the day? (optional)',toWheel:'To the wheel',remove:'Remove',close:'Close',prevD:'Previous day',nextD:'Next day',prevM:'Previous month',nextM:'Next month',
  year:'Year',spiral:'Spiral',freq:'Most often',vizEmpty:'Nothing logged this year yet.',days:n=>n===1?'1 day':n+' days',
  sec:'Security & data',lockNow:'Lock now',
  setupT:'Welcome',setupP:'Your journal is stored only on this device, encrypted with your password. Nobody – not even us – can read it without the password.',
@@ -36,10 +36,10 @@ en:{pat:'Patterns',find:'Search',findPh:'Search comments, notes, feelings…',fa
  store:'Storage',persOk:'Protected from automatic deletion',persNo:'The browser may delete data when space runs low',inst:'Tip: add it to your Home Screen – otherwise Safari may delete data after 7 days without a visit.',
  del:'Delete everything',delQ:'Everything will be permanently deleted from this device. Tap again to confirm.',delOk:'Deleted',
  ok:'OK',cancel:'Cancel',busy:'…'},
-de:{pat:'Muster',find:'Suche',findPh:'Kommentare, Notizen, Gefühle durchsuchen…',fam:'Gefühlsgruppe',feelF:'Gefühl',noRes:'Keine Treffer',r30:'30 Tage',r90:'90 Tage',r365:'Jahr',rAll:'Alles',wdays:'Wochentage',together:'Oft zusammen',famMonth:'Gruppen pro Monat',avgStr:'Durchschnittliche Stärke',fewData:'Noch zu wenig Daten – logge noch ein paar Tage.',bakT:'Dein letztes Backup ist älter als 30 Tage.',bakNever:'Du hast noch kein Backup.',bakNow:'Backup machen',later:'Später',clear:'Zurücksetzen',app:'Gefühlstagebuch',cal:'Kalender',wheel:'Rad',colors:'Farben',viz:'Auswertung',today:'Heute',open:'Öffnen',none:'Keine Gefühle geloggt',feel:n=>n===1?'1 Gefühl':n+' Gefühle',
+de:{mood:'Tagesstimmung',moodL:['Sehr schlecht','Schlecht','Okay','Gut','Sehr gut'],moodT:'Stimmung',moodEmpty:'In diesem Jahr ist noch keine Stimmung geloggt.',avg7:'7-Tage-Schnitt',orph:'nicht mehr im Rad',strP:p=>'Stärke '+p+' %',pat:'Muster',find:'Suche',findPh:'Kommentare, Notizen, Gefühle durchsuchen…',fam:'Gefühlsgruppe',feelF:'Gefühl',noRes:'Keine Treffer',r30:'30 Tage',r90:'90 Tage',r365:'Jahr',rAll:'Alles',wdays:'Wochentage',together:'Oft zusammen',famMonth:'Gruppen pro Monat',avgStr:'Durchschnittliche Stärke',fewData:'Noch zu wenig Daten – logge noch ein paar Tage.',bakT:'Dein letztes Backup ist älter als 30 Tage.',bakNever:'Du hast noch kein Backup.',bakNow:'Backup machen',later:'Später',clear:'Zurücksetzen',app:'Gefühlstagebuch',cal:'Kalender',wheel:'Rad',colors:'Farben',viz:'Auswertung',today:'Heute',open:'Öffnen',none:'Keine Gefühle geloggt',feel:n=>n===1?'1 Gefühl':n+' Gefühle',
  mark:'Für den Tag markieren',unmark:'Markierung entfernen',marked:d=>'Markiert für '+d,unmarked:'Markierung entfernt',undo:'Rückgängig',
  cmt:'Kommentare',cmtPh:'Kommentar (optional)',str:'Stärke',noMarks:'Für diesen Tag ist noch nichts markiert. Halte den Finger auf ein Gefühl im Rad, um es zu markieren.',
- note:'Tagesnotiz',notePh:'Wie war der Tag? (optional)',toWheel:'Im Rad bearbeiten',remove:'Entfernen',close:'Schließen',prevD:'Vorheriger Tag',nextD:'Nächster Tag',prevM:'Vorheriger Monat',nextM:'Nächster Monat',
+ note:'Tagesnotiz',notePh:'Wie war der Tag? (optional)',toWheel:'Zum Rad',remove:'Entfernen',close:'Schließen',prevD:'Vorheriger Tag',nextD:'Nächster Tag',prevM:'Vorheriger Monat',nextM:'Nächster Monat',
  year:'Jahr',spiral:'Spirale',freq:'Am häufigsten',vizEmpty:'In diesem Jahr ist noch nichts geloggt.',days:n=>n===1?'1 Tag':n+' Tage',
  sec:'Sicherheit & Daten',lockNow:'Jetzt sperren',
  setupT:'Willkommen',setupP:'Dein Tagebuch wird nur auf diesem Gerät gespeichert, verschlüsselt mit deinem Passwort. Niemand – auch wir nicht – kann es ohne das Passwort lesen.',
@@ -84,7 +84,11 @@ async function setupVault(pw){const raw=rnd(32),salt=rnd(16),rsalt=rnd(16),code=
  vault={v:1,it:PW_IT,salt:b64(salt),wPw,rc:{salt:b64(rsalt),it:RC_IT,...rc},data:await seal(K,TE.encode(JSON.stringify(D)))};
  await kvSet('vault',vault);persist();return code}
 async function rawFromPw(pw,v=vault){return unseal(await kdf(pw,ub64(v.salt),v.it),v.wPw)}
-async function openWith(raw){K=await useKey(raw);raw.fill(0);D=JSON.parse(TD.decode(await unseal(K,vault.data)));D.days=D.days||{}}
+/* If a word on the wheel is ever renamed, add 'ring:old':'ring:new' here – entries move along on unlock. */
+const ALIAS={};
+function migrate(){D.days=D.days||{};let ch=false;for(const d of Object.values(D.days)){if(!d.f)continue;for(const[k,v]of Object.entries(d.f))if(!segOf.has(k)&&ALIAS[k]&&!d.f[ALIAS[k]]){d.f[ALIAS[k]]=v;delete d.f[k];ch=true}}
+ if((D.v||1)<1){/* future structure changes go here */}D.v=1;if(ch)save()}
+async function openWith(raw){K=await useKey(raw);raw.fill(0);D=JSON.parse(TD.decode(await unseal(K,vault.data)));migrate()}
 function save(){clearTimeout(saveT);saveT=setTimeout(saveNow,250)}
 async function saveNow(){clearTimeout(saveT);if(!K||!D)return;vault.data=await seal(K,TE.encode(JSON.stringify(D)));await kvSet('vault',vault)}
 async function persist(){try{if(navigator.storage&&navigator.storage.persist)return await navigator.storage.persist()}catch(e){}return false}
@@ -106,14 +110,28 @@ const pad=n=>String(n).padStart(2,'0'),dkey=d=>d.getFullYear()+'-'+pad(d.getMont
 const kdate=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
 const fkey=s=>s.r+':'+s.w[0],segOf=new Map(segs.map((s,i)=>[fkey(s),i]));
 let selDay=dkey(new Date()),calM=(()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),1)})(),showCol=store.get('lg-col')!=='0',view=store.get('lg-view')==='wheel'?'wheel':'cal';
+const orphans=k=>{const d=D&&D.days[k];return d&&d.f?Object.keys(d.f).filter(f=>!segOf.has(f)):[]};
 const day=k=>D&&D.days[k],marks=k=>{const d=day(k);return d&&d.f?Object.entries(d.f).filter(([f])=>segOf.has(f)):[]};
 function dayObj(k){if(!D.days[k])D.days[k]={f:{}};D.days[k].f=D.days[k].f||{};return D.days[k]}
-function tidy(k){const d=D.days[k];if(d&&!Object.keys(d.f||{}).length&&!d.n)delete D.days[k]}
+function tidy(k){const d=D.days[k];if(d&&!Object.keys(d.f||{}).length&&!d.n&&!d.m)delete D.days[k]}
 const fmtD=(k,o)=>kdate(k).toLocaleDateString(BCP[lang],o||{weekday:'short',day:'numeric',month:'short'});
 const colOf=i=>fillOf(PAL[pal],segs[i]),baseCol=i=>PAL[pal].c[segs[i].ci];
+let drag=null;
+function jPress(i,me){if(!D)return;const k=fkey(segs[i]),d=dayObj(selDay),v=d.f[k];
+ if(v)drag={i,k,s0:v.s??100,x0:me.x,un:true,moved:false};else{d.f[k]={s:100};drag={i,k,s0:100,x0:me.x,un:false,moved:false,fresh:true};pulseK=k;pulseT=Date.now();save()}
+ renderMarks();syncCmb();if(open!==null)show(open);try{navigator.vibrate&&navigator.vibrate(v?12:25)}catch(e){}}
+function jDrag(e){if(!drag||!D)return;const dx=e.clientX-drag.x0;if(!drag.moved&&Math.abs(dx)<8)return;drag.moved=true;
+ const v=dayObj(selDay).f[drag.k];if(!v)return;const s=Math.max(0,Math.min(300,Math.round((drag.s0+dx*.9)/5)*5));
+ if(s!==v.s){if([0,100,200,300].includes(s))try{navigator.vibrate&&navigator.vibrate(8)}catch(x){}v.s=s;renderMarks()}
+ const t=labels[drag.i].t;t.textContent=s+' %'}
+function jDragEnd(){if(!drag)return;const g=drag;drag=null;words();renderMarks();
+ if(g.moved){save();if(open!==null)show(open);jToast(jt('strP')((dayObj(selDay).f[g.k]||{}).s??100));return}
+ if(g.un){const d=dayObj(selDay),old=d.f[g.k];delete d.f[g.k];tidy(selDay);save();renderMarks();syncCmb();if(open!==null)show(open);
+  jToast(jt('unmarked')+': '+(segs[g.i].w[L[lang]]||segs[g.i].w[0]),()=>{dayObj(selDay).f[g.k]=old;save();renderMarks();syncCmb()});try{navigator.vibrate&&navigator.vibrate([10,40,10])}catch(x){}}
+ else if(g.fresh){const k=g.k;jToast(jt('marked')(fmtD(selDay))+': '+(segs[g.i].w[L[lang]]||segs[g.i].w[0]),()=>{const d=dayObj(selDay);delete d.f[k];tidy(selDay);save();renderMarks();syncCmb()})}}
 function jIsMarked(i){return!!(D&&day(selDay)&&day(selDay).f&&day(selDay).f[fkey(segs[i])])}
 function jToggle(i,quiet){if(!D)return;const k=fkey(segs[i]),d=dayObj(selDay),had=d.f[k];
- if(had)delete d.f[k];else d.f[k]={s:100};tidy(selDay);save();renderMarks();if(open!==null)show(open);syncCmb();if(view==='cal')renderCal();
+ if(had)delete d.f[k];else{d.f[k]={s:100};pulseK=k;pulseT=Date.now()}tidy(selDay);save();renderMarks();if(open!==null)show(open);syncCmb();if(view==='cal')renderCal();
  try{navigator.vibrate&&navigator.vibrate(had?[10,40,10]:25)}catch(e){}
  if(!quiet){const w=segs[i].w[L[lang]]||segs[i].w[0];jToast(had?jt('unmarked')+': '+w:jt('marked')(fmtD(selDay))+': '+w,()=>{const d2=dayObj(selDay);if(had)d2.f[k]=had;else delete d2.f[k];tidy(selDay);save();renderMarks();syncCmb();if(open!==null)show(open)})}}
 let jtT=0;
@@ -122,9 +140,15 @@ function jToast(t,undo){const e=document.getElementById('toast');e.innerHTML=esc
 
 /* marks on the wheel */
 const mkG=document.createElementNS('http://www.w3.org/2000/svg','g');mkG.id='jmk';mkG.setAttribute('pointer-events','none');rotG.insertBefore(mkG,hl);
-function renderMarks(){const m=D?marks(selDay):[],ink=night?'#f1f0f4':'#1c1b1f',bg=night?'#17181d':'#ffffff';
- mkG.innerHTML=m.map(([f,v])=>{const i=segOf.get(f),s=segs[i],r=R[s.r]-11,[x,y]=P(r,s.c),k=Math.max(.5,Math.min(1.8,(v.s??100)/100));
-  return`<path d="${arc(R[s.r-1]+2,R[s.r]-2,s.a0+.25,s.a1-.25)}" fill="none" stroke="${ink}" stroke-width="2.6" stroke-opacity=".9"/><circle cx="${x}" cy="${y}" r="${(5.5*k).toFixed(1)}" fill="${ink}" stroke="${bg}" stroke-width="1.5"/>`}).join('')}
+let pulseK=null,pulseT=0;
+const markCol=s=>{const b=PAL[pal].c[s.ci],f=fillOf(PAL[pal],s);return s.r===1?mix(b,night?'#ffffff':'#000000',.22):mix(f,b,.78)};
+function renderMarks(){const m=D?marks(selDay):[],hot=Date.now()-pulseT<200?pulseK:null;
+ for(const o of labels)if(o.mk){o.t.setAttribute('fill',inkOn(fillOf(PAL[pal],o.s)));o.mk=false}
+ mkG.innerHTML=m.map(([f,v])=>{const i=segOf.get(f),s=segs[i],p=Math.max(0,v.s??100)/100,r0=R[s.r-1],sp=R[s.r]-r0,c=markCol(s),hi=mix(c,'#ffffff',night?.38:.55);
+  const lab=labels[i];lab.t.setAttribute('fill',inkOn(p>=.5?c:fillOf(PAL[pal],s)));lab.mk=true;
+  let h=p>0?`<path d="${arc(r0,r0+sp*Math.min(1,p),s.a0,s.a1)}" fill="${c}"/>`:'';
+  if(p>1)h+=`<path d="${arc(r0,r0+sp*Math.min(1,(p-1)/2),s.a0,s.a1)}" fill="${hi}"/>`;
+  return`<g class="mk${f===hot?' pls':''}" style="--g:${PAL[pal].c[s.ci]}">${h}</g>`}).join('')}
 
 /* ---------- header: view switch + date chip ---------- */
 const hdr=document.querySelector('header');
@@ -159,14 +183,15 @@ function renderCal(){if(!D){calEl.innerHTML='';return}
  for(let d=1;d<=nd;d++){const k=y+'-'+pad(m+1)+'-'+pad(d),n=marks(k).length,dd=day(k);
   cells+=`<button class="cd${k===tk?' tdy':''}${k===selDay?' sel':''}" data-k="${k}" aria-pressed="${k===selDay}" aria-label="${esc(fmtD(k,{weekday:'long',day:'numeric',month:'long'}))}${n?', '+esc(jt('feel')(n)):''}"><b>${d}</b>${dd&&dd.n?'<em></em>':''}${showCol&&n?`<span class="st">${stripes(k,6)}</span>`:n?`<span class="ct">${n}</span>`:''}</button>`}
  const sm=marks(selDay),sd=day(selDay);
- calEl.innerHTML=`<div class="cin"><div class="chd"><button class="ic" data-c="pm" aria-label="${esc(jt('prevM'))}">${IC.l}</button><b>${esc(calM.toLocaleDateString(BCP[lang],{month:'long',year:'numeric'}))}</b><button class="ic" data-c="nm" aria-label="${esc(jt('nextM'))}">${IC.r}</button>
+ calEl.innerHTML=`<div class="cin"><div class="chd"><button class="ic" data-c="pm" aria-label="${esc(jt('prevM'))}">${IC.l}</button><b>${esc(calM.toLocaleDateString(BCP[lang],{month:'long',year:'numeric'}))}</b><button class="ic" data-c="nm" aria-label="${esc(jt('nextM'))}">${IC.r}</button>${(y!==new Date().getFullYear()||m!==new Date().getMonth()||selDay!==tk)?`<button class="pill tdb" data-c="tdy">${esc(jt('today'))}</button>`:''}
  </div><div class="tools"><button class="pill" data-c="col" aria-pressed="${showCol}">${IC.drop}<span>${esc(jt('colors'))}</span></button><button class="pill" data-c="viz">${IC.chart}<span>${esc(jt('viz'))}</span></button><button class="pill" data-c="pat">${IC.pat}<span>${esc(jt('pat'))}</span></button><button class="pill" data-c="find">${IC.find}<span>${esc(jt('find'))}</span></button></div>
  <div class="wd" aria-hidden="true">${wd.map(x=>`<span>${esc(x)}</span>`).join('')}</div><div class="grid">${cells}</div>
- <button class="dsum" data-c="open"><span class="dt">${esc(fmtD(selDay,{weekday:'long',day:'numeric',month:'long'}))}</span><span class="dl">${sm.length?sm.slice(0,8).map(([f])=>`<i style="background:${baseCol(segOf.get(f))}"></i>`).join('')+' '+esc(jt('feel')(sm.length)):esc(jt('none'))}${sd&&sd.n?' · ✎':''}</span><span class="go">${esc(jt('open'))} ${IC.r}</span></button></div>`;
+ <button class="dsum" data-c="open"><span class="dt">${esc(fmtD(selDay,{weekday:'long',day:'numeric',month:'long'}))}</span><span class="dl">${sm.length?sm.slice(0,8).map(([f])=>`<i style="background:${baseCol(segOf.get(f))}"></i>`).join('')+' '+esc(jt('feel')(sm.length)):esc(jt('none'))}${sd&&sd.n?' · ✎':''}</span>${sd&&sd.m?`<span class="dm" style="color:${MOODC[sd.m-1]}">${face_(sd.m,22)}</span>`:''}<span class="go">${esc(jt('open'))} ${IC.r}</span></button></div>`;
  labelsJ()}
 calEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.c;
  if(b.dataset.k){if(b.dataset.k===selDay)openSheet('day');else{selDay=b.dataset.k;renderCal()}return}
  if(c==='pm'||c==='nm'){calM=new Date(calM.getFullYear(),calM.getMonth()+(c==='pm'?-1:1),1);renderCal()}
+ else if(c==='tdy'){setDay(dkey(new Date()))}
  else if(c==='col'){showCol=!showCol;store.set('lg-col',showCol?'1':'0');renderCal()}
  else if(c==='viz'||c==='pat'||c==='find')openSheet(c);else if(c==='open')openSheet('day')});
 (()=>{let sw=null;const isH=(dx,dy)=>Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6;
@@ -184,6 +209,9 @@ let shMode=null,vizY=new Date().getFullYear(),vizT='year';
 function openSheet(m,arg){shMode=m;renderSheet(arg);sh.hidden=false;sh.scrollTop=0;closePop();const f=sh.querySelector('.shx');f&&f.focus({preventScroll:true})}
 function closeSheet(){sh.hidden=true;shMode=null;if(view==='cal')renderCal();renderMarks();syncCmb()}
 const top_=(t,extra='')=>`<div class="shtop">${extra}<b>${t}</b><button class="ic shx" data-a="x" aria-label="${esc(jt('close'))}">${IC.x}</button></div>`;
+const FACE=[ 'M8 16.5q4-3.5 8 0','M8.5 16q3.5-2 7 0','M8.5 15.5h7','M8.5 14.5q3.5 2 7 0','M8 14q4 4 8 0'];
+const face_=(n,sz=30)=>`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.3"/><circle cx="9" cy="9.8" r=".9" fill="currentColor"/><circle cx="15" cy="9.8" r=".9" fill="currentColor"/><path d="${FACE[n-1]}"/></svg>`;
+const MOODC=['#a6473b','#c47a3f','#b8a24a','#6f9a8d','#6b8f4e'];
 function fRow(f,v,edit){const i=segOf.get(f),s=segs[i],w=s.w[L[lang]]||s.w[0],crumb=s.par.map(p=>p[L[lang]]||p[0]).join(' › '),pc=v.s??100;
  if(!edit)return`<button class="fr" data-f="${esc(f)}"><span class="bar" style="background:${colOf(i)}"></span><span class="fw"><b>${esc(w)}</b><small>${esc(crumb)}</small>${v.c?`<span class="fc">${esc(v.c)}</span>`:''}</span><span class="pc"><i style="width:${Math.min(100,pc/3)}%;background:${baseCol(i)}"></i><em>${pc}%</em></span></button>`;
  return`<div class="fe" data-f="${esc(f)}"><div class="feh"><span class="bar" style="background:${colOf(i)}"></span><span class="fw"><b>${esc(w)}</b><small>${esc(crumb)}</small></span><button class="ic rm" data-a="rm" aria-label="${esc(jt('remove'))}: ${esc(w)}">${IC.x}</button></div>
@@ -192,7 +220,9 @@ function fRow(f,v,edit){const i=segOf.get(f),s=segs[i],w=s.w[L[lang]]||s.w[0],cr
 function renderSheet(arg){const u=J[lang];
  if(shMode==='day'){const m=marks(selDay),d=day(selDay);sh.setAttribute('aria-label',fmtD(selDay,{dateStyle:'full'}));
   sh.innerHTML=`<div class="shin">${top_(esc(fmtD(selDay,{weekday:'long',day:'numeric',month:'long',year:'numeric'})),`<button class="ic" data-a="pd" aria-label="${esc(u.prevD)}">${IC.l}</button><button class="ic" data-a="nd" aria-label="${esc(u.nextD)}">${IC.r}</button>`)}
+  <div class="mood" role="group" aria-label="${esc(u.mood)}"><span>${esc(u.mood)}</span><div>${[1,2,3,4,5].map(n=>`<button data-mood="${n}" aria-pressed="${!!(d&&d.m===n)}" aria-label="${esc(u.moodL[n-1])}" title="${esc(u.moodL[n-1])}" style="--mc:${MOODC[n-1]}">${face_(n)}</button>`).join('')}</div></div>
   ${m.length?`<div class="frs">${m.map(([f,v])=>fRow(f,v,false)).join('')}</div>`:`<p class="mut">${esc(u.none)}</p>`}
+  ${orphans(selDay).map(f=>`<div class="fr orph"><span class="bar"></span><span class="fw"><b>${esc(f.split(':').slice(1).join(':'))}</b><small>${esc(u.orph)}</small>${d.f[f].c?`<span class="fc">${esc(d.f[f].c)}</span>`:''}</span><span class="pc"><em>${d.f[f].s??100}%</em></span></div>`).join('')}
   <button class="wide" data-a="edit">${esc(m.length?u.cmt:u.toWheel)}</button>${m.length?`<button class="wide ghost" data-a="wheel">${esc(u.toWheel)}</button>`:''}
   <label class="nt"><span>${esc(u.note)}</span><textarea id="dnote" rows="5" maxlength="10000" placeholder="${esc(u.notePh)}">${esc(d&&d.n||'')}</textarea></label></div>`}
  else if(shMode==='cmt'){const m=marks(selDay);sh.setAttribute('aria-label',u.cmt);
@@ -210,7 +240,8 @@ sh.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(a==='edit'){if(marks(selDay).length){shMode='cmt';renderSheet()}else{closeSheet();setView('wheel')}return}
   if(a==='wheel'){closeSheet();setView('wheel');return}
   if(a==='day'){shMode='day';renderSheet();return}
-  if(b.classList.contains('fr')){shMode='cmt';renderSheet(b.dataset.f);return}
+  if(b.dataset.mood){const d=dayObj(selDay),n=+b.dataset.mood;d.m=d.m===n?undefined:n;if(!d.m)delete d.m;tidy(selDay);save();renderSheet();return}
+  if(b.classList.contains('fr')&&b.dataset.f){shMode='cmt';renderSheet(b.dataset.f);return}
   if(a==='rm'){const f=b.closest('.fe').dataset.f;const d=dayObj(selDay),old=d.f[f];delete d.f[f];tidy(selDay);save();renderSheet();renderMarks();syncCmb();
    jToast(jt('unmarked'),()=>{dayObj(selDay).f[f]=old;save();renderSheet();renderMarks();syncCmb()});return}}
  if(shMode==='viz')vizClick(b);if(shMode==='sec')secClick(b);if(shMode==='pat')patClick(b);if(shMode==='find')findClick(b)});
@@ -222,9 +253,20 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sh.hidden){e.stopI
 
 /* ---------- overview: year grid, spiral, most often ---------- */
 function mixCols(list){if(!list.length)return null;let r=0,g=0,b=0,w=0;for(const[c,s]of list){const x=hx(c),k=Math.max(.05,s);r+=x[0]*k;g+=x[1]*k;b+=x[2]*k;w+=k}return'#'+[r,g,b].map(v=>Math.round(v/w).toString(16).padStart(2,'0')).join('')}
+function moodChart(y){const u=J[lang],pts=Object.keys(D.days).filter(k=>k.startsWith(y+'-')&&D.days[k].m).sort();if(!pts.length)return`<p class="mut">${esc(u.moodEmpty)}</p>`;
+ const W=360,H=170,l=28,r=8,t=10,b=24,isL=(y%4===0&&y%100!==0)||y%400===0,N=isL?366:365,doy=k=>Math.round((kdate(k)-new Date(y,0,1))/864e5),X=d=>l+(W-l-r)*d/(N-1),Y=m=>t+(H-t-b)*(5-m)/4;
+ let s='';for(let m=1;m<=5;m++)s+=`<line x1="${l}" x2="${W-r}" y1="${Y(m)}" y2="${Y(m)}" stroke="var(--line)"/><g transform="translate(${l-20} ${Y(m)-8})" style="color:${MOODC[m-1]}">${face_(m,16).replace('<svg ','<svg x="0" y="0" ')}</g>`;
+ for(let mo=0;mo<12;mo++){const x=X(doy(dkey(new Date(y,mo,1))));s+=`<line x1="${x}" x2="${x}" y1="${t}" y2="${H-b}" stroke="var(--line)" stroke-dasharray="2 3"/><text x="${x+2}" y="${H-8}" font-size="9" fill="var(--mut)">${esc(new Date(y,mo,1).toLocaleDateString(BCP[lang],{month:'narrow'}))}</text>`}
+ const P=pts.map(k=>[doy(k),D.days[k].m]);
+ // 7-day rolling average over logged days
+ const av=P.map(([d],i)=>{const w=P.filter(([e])=>e<=d&&e>d-7);return[d,w.reduce((a,x)=>a+x[1],0)/w.length]});
+ s+=`<path d="${av.map(([d,m],i)=>(i?'L':'M')+X(d).toFixed(1)+' '+Y(m).toFixed(1)).join('')}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" stroke-opacity=".7"/>`;
+ s+=P.map(([d,m])=>`<circle cx="${X(d).toFixed(1)}" cy="${Y(m).toFixed(1)}" r="3.2" fill="${MOODC[m-1]}"/>`).join('');
+ return`<svg class="mch" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(u.moodT)} ${y}">${s}</svg><p class="mut" style="text-align:center">● ${esc(u.mood)} · — ${esc(u.avg7)}</p>`}
 function renderViz(){const u=J[lang],y=vizY,keys=Object.keys(D.days).filter(k=>k.startsWith(y+'-')&&marks(k).length);
  let body='';
- if(!keys.length)body=`<p class="mut">${esc(u.vizEmpty)}</p>`;
+ if(vizT==='mood')body=moodChart(y);
+ else if(!keys.length)body=`<p class="mut">${esc(u.vizEmpty)}</p>`;
  else if(vizT==='year'){body='<div class="yg">'+[...Array(12)].map((_,m)=>{const nd=new Date(y,m+1,0).getDate();
    return`<span class="ym">${esc(new Date(y,m,1).toLocaleDateString(BCP[lang],{month:'short'}))}</span>`+[...Array(31)].map((_,d)=>{if(d>=nd)return'<i class="no"></i>';const k=y+'-'+pad(m+1)+'-'+pad(d+1),c=mixCols(marks(k).map(([f,v])=>[baseCol(segOf.get(f)),(v.s??100)/100]));
     return c?`<button class="yc" data-k="${k}" style="background:${c}" aria-label="${esc(fmtD(k,{day:'numeric',month:'long'}))}"></button>`:'<i></i>'}).join('')}).join('')+'</div>'}
@@ -240,7 +282,7 @@ function renderViz(){const u=J[lang],y=vizY,keys=Object.keys(D.days).filter(k=>k
    const top=[...agg.entries()].sort((a,b)=>b[1].s-a[1].s).slice(0,14),mx=top[0][1].s;
    body='<div class="fq">'+top.map(([f,a])=>{const i=segOf.get(f),s=segs[i];return`<div class="fqr"><span class="fqw">${esc(s.w[L[lang]]||s.w[0])}</span><span class="fqb"><i style="width:${(a.s/mx*100).toFixed(1)}%;background:${baseCol(i)}"></i></span><span class="fqn">${esc(u.days(a.n))}</span></div>`}).join('')+'</div>'}
  sh.setAttribute('aria-label',u.viz);
- sh.innerHTML=`<div class="shin wide">${top_(esc(u.viz))}<div class="vbar"><div class="seg">${[['year',u.year],['spiral',u.spiral],['freq',u.freq]].map(([t,l])=>`<button data-vt="${t}" aria-pressed="${vizT===t}">${esc(l)}</button>`).join('')}</div>
+ sh.innerHTML=`<div class="shin wide">${top_(esc(u.viz))}<div class="vbar"><div class="seg">${[['year',u.year],['spiral',u.spiral],['freq',u.freq],['mood',u.moodT]].map(([t,l])=>`<button data-vt="${t}" aria-pressed="${vizT===t}">${esc(l)}</button>`).join('')}</div>
  <div class="yy"><button class="ic" data-a="py" aria-label="${y-1}">${IC.l}</button><b>${y}</b><button class="ic" data-a="ny" aria-label="${y+1}">${IC.r}</button></div></div>${body}</div>`}
 function vizClick(b){if(b.dataset.vt){vizT=b.dataset.vt;renderViz()}else if(b.dataset.a==='py'||b.dataset.a==='ny'){vizY+=b.dataset.a==='py'?-1:1;renderViz()}
  else if(b.dataset.k){setDay(b.dataset.k);shMode='day';renderSheet()}}
@@ -320,7 +362,10 @@ lk.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,fd=ne
  if(f.dataset.f==='recover'){if(fd.get('a').length<8){renderLock(u.pwMin);return}if(fd.get('a')!==fd.get('b')){renderLock(u.pwDiff);return}busy();
   let raw;try{raw=await unseal(await kdf(normCode(fd.get('c')),ub64(vault.rc.salt),vault.rc.it),vault.rc)}catch(x){fails++;waitTo=Date.now()+(fails>2?Math.min(60,2**(fails-2))*1000:0);renderLock(u.rcBad);return}
   const salt=rnd(16);vault.salt=b64(salt);vault.it=PW_IT;vault.wPw=await seal(await kdf(fd.get('a'),salt,PW_IT),raw);await openWith(raw);await kvSet('vault',vault);fails=0;afterUnlock()}});
-function afterUnlock(){setTimeout(bakNag,1200);locked=false;lk.hidden=true;document.body.classList.remove('locked');lk.innerHTML='';setDay(dkey(new Date()));setView(view);persist();idle()}
+let spun=false;
+function afterUnlock(){const lg=lk.querySelector('.lkin>svg');if(lg&&!reduce&&!lk.hidden&&!spun){spun=true;lg.classList.add('spin');lk.classList.add('out');setTimeout(afterUnlock,620);return}
+ spun=false;lk.classList.remove('out');
+ setTimeout(bakNag,1200);locked=false;lk.hidden=true;document.body.classList.remove('locked');lk.innerHTML='';setDay(dkey(new Date()));setView(view);persist();idle()}
 async function lock(){if(locked)return;await saveNow().catch(()=>{});K=null;D=null;locked=true;sh.hidden=true;shMode=null;card.hidden=true;open=null;mkG.innerHTML='';calEl.innerHTML='';syncCmb();
  const t=document.getElementById('toast');t.hidden=true;lkMode='unlock';showLock()}
 /* auto-lock + privacy cover (hides content in the app switcher) */
@@ -333,7 +378,7 @@ function idle(){clearTimeout(idleT);idleT=setTimeout(()=>{if(!locked)lock()},Mat
 ['pointerdown','keydown'].forEach(ev=>addEventListener(ev,()=>{if(!locked)idle()},{passive:true}));
 (async()=>{try{vault=await kvGet('vault')}catch(e){vault=null}showLock(vault?'unlock':'setup')})();
 const _setLang=setLang;
-if(location.hostname==='localhost')window.__J={segs,jToggle,dayObj,fkey,dkey,save,saveNow,renderCal,kvGet,day,lock,marks:k=>marks(k),get selDay(){return selDay},get locked(){return locked},set autoLock(v){autoLock=v},get shMode(){return shMode}};
+if(location.hostname==='localhost')window.__J={get D(){return D},jPress,jDrag,jDragEnd,segs,jToggle,dayObj,fkey,dkey,save,saveNow,renderCal,kvGet,day,lock,marks:k=>marks(k),get selDay(){return selDay},get locked(){return locked},set autoLock(v){autoLock=v},get shMode(){return shMode}};
 
 /* ---------- backup reminder ---------- */
 function bakNag(){if(!D)return;const n=Object.keys(D.days).length,now=Date.now(),M=864e5;

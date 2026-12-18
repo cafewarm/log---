@@ -26,7 +26,9 @@ s=s.replace("'gr-","'lg-")
 # --- default language from the device ---
 rep("let lang=ORDER.includes(store.get('lg-lang'))?store.get('lg-lang'):'sv';","let lang=ORDER.includes(store.get('lg-lang'))?store.get('lg-lang'):(ORDER.find(l=>(navigator.language||'').toLowerCase().startsWith(l))||'en');")
 # --- long press: mark feeling for the selected day instead of "feeling of the day" ---
-rep("me.lp=true;fortune()","me.lp=true;if(!locked&&me.el.dataset&&me.el.dataset.i!==undefined)jToggle(+me.el.dataset.i)")
+rep("me.lp=true;fortune()","me.lp=true;if(!locked&&me.el.dataset&&me.el.dataset.i!==undefined)jPress(+me.el.dataset.i,me)")
+rep("if(!st)return;st.far=Math.max(","if(!st)return;if(st.lp){jDrag(e);return}st.far=Math.max(")
+rep("clearTimeout(lpT);if(pts.size===0&&st&&st.lp){st=null;return}","clearTimeout(lpT);if(pts.size===0&&st&&st.lp){jDragEnd();st=null;return}")
 # --- star on the info card = mark for day ---
 rep("on=favs.has(s.w[0]);f.setAttribute('aria-pressed',String(on));f.setAttribute('aria-label',on?UI[lang].unsave:UI[lang].save)",
     "on=jIsMarked(i);f.setAttribute('aria-pressed',String(on));f.setAttribute('aria-label',on?jt('unmark'):jt('mark'))")
