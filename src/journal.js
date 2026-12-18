@@ -1,6 +1,6 @@
 /* ================= JOURNAL ================= */
 const J={
-sv:{app:'Känslodagbok',cal:'Kalender',wheel:'Hjul',colors:'Färger',viz:'Översikt',today:'Idag',open:'Öppna',none:'Inga känslor loggade',feel:n=>n===1?'1 känsla':n+' känslor',
+sv:{pat:'Mönster',find:'Sök',findPh:'Sök i kommentarer, anteckningar, känslor…',fam:'Känslofamilj',feelF:'Känsla',noRes:'Inga träffar',r30:'30 dagar',r90:'90 dagar',r365:'År',rAll:'Allt',wdays:'Veckodagar',together:'Ofta tillsammans',famMonth:'Familjer per månad',avgStr:'Genomsnittlig styrka',fewData:'För lite data än – logga några dagar till.',bakT:'Senaste säkerhetskopian är över 30 dagar gammal.',bakNever:'Du har ingen säkerhetskopia än.',bakNow:'Säkerhetskopiera',later:'Senare',clear:'Rensa',app:'Känslodagbok',cal:'Kalender',wheel:'Hjul',colors:'Färger',viz:'Översikt',today:'Idag',open:'Öppna',none:'Inga känslor loggade',feel:n=>n===1?'1 känsla':n+' känslor',
  mark:'Markera för dagen',unmark:'Ta bort markering',marked:d=>'Markerad för '+d,unmarked:'Markering borttagen',undo:'Ångra',
  cmt:'Kommentarer',cmtPh:'Kommentar (valfritt)',str:'Styrka',noMarks:'Inga markerade känslor för den här dagen. Håll fingret på en känsla i hjulet för att markera den.',
  note:'Dagens anteckning',notePh:'Hur var dagen? (valfritt)',toWheel:'Redigera i hjulet',remove:'Ta bort',close:'Stäng',prevD:'Föregående dag',nextD:'Nästa dag',prevM:'Föregående månad',nextM:'Nästa månad',
@@ -18,7 +18,7 @@ sv:{app:'Känslodagbok',cal:'Kalender',wheel:'Hjul',colors:'Färger',viz:'Övers
  store:'Lagring',persOk:'Skyddad mot automatisk radering',persNo:'Webbläsaren kan radera data vid platsbrist',inst:'Tips: lägg till på hemskärmen – annars kan Safari radera data efter 7 dagar utan besök.',
  del:'Radera allt',delQ:'Allt raderas permanent från den här enheten. Tryck igen för att bekräfta.',delOk:'Raderat',
  ok:'OK',cancel:'Avbryt',busy:'…'},
-en:{app:'Feelings journal',cal:'Calendar',wheel:'Wheel',colors:'Colours',viz:'Overview',today:'Today',open:'Open',none:'No feelings logged',feel:n=>n===1?'1 feeling':n+' feelings',
+en:{pat:'Patterns',find:'Search',findPh:'Search comments, notes, feelings…',fam:'Feeling family',feelF:'Feeling',noRes:'No matches',r30:'30 days',r90:'90 days',r365:'Year',rAll:'All',wdays:'Weekdays',together:'Often together',famMonth:'Families per month',avgStr:'Average intensity',fewData:'Not enough data yet – log a few more days.',bakT:'Your last backup is more than 30 days old.',bakNever:'You don’t have a backup yet.',bakNow:'Back up',later:'Later',clear:'Clear',app:'Feelings journal',cal:'Calendar',wheel:'Wheel',colors:'Colours',viz:'Overview',today:'Today',open:'Open',none:'No feelings logged',feel:n=>n===1?'1 feeling':n+' feelings',
  mark:'Mark for this day',unmark:'Remove mark',marked:d=>'Marked for '+d,unmarked:'Mark removed',undo:'Undo',
  cmt:'Comments',cmtPh:'Comment (optional)',str:'Intensity',noMarks:'No feelings marked for this day. Press and hold a feeling on the wheel to mark it.',
  note:'Note for the day',notePh:'How was the day? (optional)',toWheel:'Edit on the wheel',remove:'Remove',close:'Close',prevD:'Previous day',nextD:'Next day',prevM:'Previous month',nextM:'Next month',
@@ -36,7 +36,7 @@ en:{app:'Feelings journal',cal:'Calendar',wheel:'Wheel',colors:'Colours',viz:'Ov
  store:'Storage',persOk:'Protected from automatic deletion',persNo:'The browser may delete data when space runs low',inst:'Tip: add it to your Home Screen – otherwise Safari may delete data after 7 days without a visit.',
  del:'Delete everything',delQ:'Everything will be permanently deleted from this device. Tap again to confirm.',delOk:'Deleted',
  ok:'OK',cancel:'Cancel',busy:'…'},
-de:{app:'Gefühlstagebuch',cal:'Kalender',wheel:'Rad',colors:'Farben',viz:'Auswertung',today:'Heute',open:'Öffnen',none:'Keine Gefühle geloggt',feel:n=>n===1?'1 Gefühl':n+' Gefühle',
+de:{pat:'Muster',find:'Suche',findPh:'Kommentare, Notizen, Gefühle durchsuchen…',fam:'Gefühlsgruppe',feelF:'Gefühl',noRes:'Keine Treffer',r30:'30 Tage',r90:'90 Tage',r365:'Jahr',rAll:'Alles',wdays:'Wochentage',together:'Oft zusammen',famMonth:'Gruppen pro Monat',avgStr:'Durchschnittliche Stärke',fewData:'Noch zu wenig Daten – logge noch ein paar Tage.',bakT:'Dein letztes Backup ist älter als 30 Tage.',bakNever:'Du hast noch kein Backup.',bakNow:'Backup machen',later:'Später',clear:'Zurücksetzen',app:'Gefühlstagebuch',cal:'Kalender',wheel:'Rad',colors:'Farben',viz:'Auswertung',today:'Heute',open:'Öffnen',none:'Keine Gefühle geloggt',feel:n=>n===1?'1 Gefühl':n+' Gefühle',
  mark:'Für den Tag markieren',unmark:'Markierung entfernen',marked:d=>'Markiert für '+d,unmarked:'Markierung entfernt',undo:'Rückgängig',
  cmt:'Kommentare',cmtPh:'Kommentar (optional)',str:'Stärke',noMarks:'Für diesen Tag ist noch nichts markiert. Halte den Finger auf ein Gefühl im Rad, um es zu markieren.',
  note:'Tagesnotiz',notePh:'Wie war der Tag? (optional)',toWheel:'Im Rad bearbeiten',remove:'Entfernen',close:'Schließen',prevD:'Vorheriger Tag',nextD:'Nächster Tag',prevM:'Vorheriger Monat',nextM:'Nächster Monat',
@@ -148,6 +148,8 @@ const IC={l:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke=
  r:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>',
  x:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
  chart:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+ pat:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="7" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="17" r="2.5"/><path d="M8.3 8.2 10.6 15M15.7 8.2 13.4 15M8.5 7h7"/></svg>',
+ find:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg>',
  drop:'<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c3 4 6 7.2 6 10.5a6 6 0 0 1-12 0c0-3.3 3-6.5 6-10.5z" fill="currentColor"/></svg>'};
 function stripes(k,max){const m=marks(k).sort((a,b)=>(b[1].s??100)-(a[1].s??100)).slice(0,max);return m.map(([f,v])=>`<i style="flex:${Math.max(10,v.s??100)};background:${baseCol(segOf.get(f))}"></i>`).join('')}
 function renderCal(){if(!D){calEl.innerHTML='';return}
@@ -158,7 +160,7 @@ function renderCal(){if(!D){calEl.innerHTML='';return}
   cells+=`<button class="cd${k===tk?' tdy':''}${k===selDay?' sel':''}" data-k="${k}" aria-pressed="${k===selDay}" aria-label="${esc(fmtD(k,{weekday:'long',day:'numeric',month:'long'}))}${n?', '+esc(jt('feel')(n)):''}"><b>${d}</b>${dd&&dd.n?'<em></em>':''}${showCol&&n?`<span class="st">${stripes(k,6)}</span>`:n?`<span class="ct">${n}</span>`:''}</button>`}
  const sm=marks(selDay),sd=day(selDay);
  calEl.innerHTML=`<div class="cin"><div class="chd"><button class="ic" data-c="pm" aria-label="${esc(jt('prevM'))}">${IC.l}</button><b>${esc(calM.toLocaleDateString(BCP[lang],{month:'long',year:'numeric'}))}</b><button class="ic" data-c="nm" aria-label="${esc(jt('nextM'))}">${IC.r}</button>
- <span class="sp"></span><button class="pill" data-c="col" aria-pressed="${showCol}">${IC.drop}<span>${esc(jt('colors'))}</span></button><button class="ic" data-c="viz" aria-label="${esc(jt('viz'))}" title="${esc(jt('viz'))}">${IC.chart}</button></div>
+ </div><div class="tools"><button class="pill" data-c="col" aria-pressed="${showCol}">${IC.drop}<span>${esc(jt('colors'))}</span></button><button class="pill" data-c="viz">${IC.chart}<span>${esc(jt('viz'))}</span></button><button class="pill" data-c="pat">${IC.pat}<span>${esc(jt('pat'))}</span></button><button class="pill" data-c="find">${IC.find}<span>${esc(jt('find'))}</span></button></div>
  <div class="wd" aria-hidden="true">${wd.map(x=>`<span>${esc(x)}</span>`).join('')}</div><div class="grid">${cells}</div>
  <button class="dsum" data-c="open"><span class="dt">${esc(fmtD(selDay,{weekday:'long',day:'numeric',month:'long'}))}</span><span class="dl">${sm.length?sm.slice(0,8).map(([f])=>`<i style="background:${baseCol(segOf.get(f))}"></i>`).join('')+' '+esc(jt('feel')(sm.length)):esc(jt('none'))}${sd&&sd.n?' · ✎':''}</span><span class="go">${esc(jt('open'))} ${IC.r}</span></button></div>`;
  labelsJ()}
@@ -166,7 +168,7 @@ calEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retu
  if(b.dataset.k){if(b.dataset.k===selDay)openSheet('day');else{selDay=b.dataset.k;renderCal()}return}
  if(c==='pm'||c==='nm'){calM=new Date(calM.getFullYear(),calM.getMonth()+(c==='pm'?-1:1),1);renderCal()}
  else if(c==='col'){showCol=!showCol;store.set('lg-col',showCol?'1':'0');renderCal()}
- else if(c==='viz')openSheet('viz');else if(c==='open')openSheet('day')});
+ else if(c==='viz'||c==='pat'||c==='find')openSheet(c);else if(c==='open')openSheet('day')});
 (()=>{let sw=null;const isH=(dx,dy)=>Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6;
  addEventListener('touchstart',e=>{if(locked||!sh.hidden||e.touches.length>1){sw=null;return}const t=e.touches[0],inHdr=!!e.target.closest('header'),edge=t.clientX<28;
   sw=(view==='cal'&&!e.target.closest('header'))||(view==='wheel'&&(edge||inHdr))?{x:t.clientX,y:t.clientY,t:Date.now()}:null},{passive:true});
@@ -198,7 +200,9 @@ function renderSheet(arg){const u=J[lang];
   <button class="wide ghost" data-a="day">${esc(u.note)} ›</button></div>`;
   if(arg){const el=sh.querySelector(`.fe[data-f="${CSS.escape(arg)}"] textarea`);if(el)setTimeout(()=>{el.scrollIntoView({block:'center'});el.focus()},50)}}
  else if(shMode==='viz')renderViz();
- else if(shMode==='sec')renderSec(arg)}
+ else if(shMode==='sec')renderSec(arg);
+ else if(shMode==='pat')renderPat();
+ else if(shMode==='find')renderFind(true)}
 sh.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
  if(a==='x'){closeSheet();return}
  if(shMode==='day'||shMode==='cmt'){
@@ -209,7 +213,7 @@ sh.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.classList.contains('fr')){shMode='cmt';renderSheet(b.dataset.f);return}
   if(a==='rm'){const f=b.closest('.fe').dataset.f;const d=dayObj(selDay),old=d.f[f];delete d.f[f];tidy(selDay);save();renderSheet();renderMarks();syncCmb();
    jToast(jt('unmarked'),()=>{dayObj(selDay).f[f]=old;save();renderSheet();renderMarks();syncCmb()});return}}
- if(shMode==='viz')vizClick(b);if(shMode==='sec')secClick(b)});
+ if(shMode==='viz')vizClick(b);if(shMode==='sec')secClick(b);if(shMode==='pat')patClick(b);if(shMode==='find')findClick(b)});
 sh.addEventListener('input',e=>{const t=e.target;
  if(t.id==='dnote'){const d=dayObj(selDay);d.n=t.value;tidy(selDay);save();return}
  const fe=t.closest('.fe');if(!fe)return;const d=dayObj(selDay),v=d.f[fe.dataset.f];if(!v)return;
@@ -271,8 +275,8 @@ async function secClick(b){const a=b.dataset.a,u=J[lang];
  if(a==='rcok'){newRc=null;renderSec();return}
  if(a==='exp'){await saveNow();const out={app:'cafewarm-log',v:1,created:new Date().toISOString(),vault:{v:vault.v,it:vault.it,salt:vault.salt,wPw:vault.wPw,rc:vault.rc,data:vault.data}};
   const blob=new Blob([JSON.stringify(out)],{type:'application/json'}),name='journal-backup-'+dkey(new Date())+'.json';
-  try{const f=new File([blob],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});renderSec(u.expOk);return}}catch(e){if(e&&e.name==='AbortError')return}
-  const url=URL.createObjectURL(blob),l=document.createElement('a');l.href=url;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);renderSec(u.expOk);return}
+  try{const f=new File([blob],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});D.bak=Date.now();save();renderSec(u.expOk);return}}catch(e){if(e&&e.name==='AbortError')return}
+  const url=URL.createObjectURL(blob),l=document.createElement('a');l.href=url;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);D.bak=Date.now();save();renderSec(u.expOk);return}
  if(a==='del'){if(Date.now()-delArm<4000){await wipeAll();return}delArm=Date.now();renderSec();setTimeout(()=>{if(shMode==='sec')renderSec()},4100);return}}
 sh.addEventListener('submit',async e=>{const f=e.target.closest('form.pf');if(!f)return;e.preventDefault();const u=J[lang],fd=new FormData(f),err=f.querySelector('.err'),btn=f.querySelector('[type=submit]'),fail=t=>{err.textContent=t;err.hidden=false;btn.disabled=false;btn.textContent=f.dataset.form==='imp'?u.imp:u.ok};
  btn.disabled=true;btn.textContent=u.busy;err.hidden=true;
@@ -316,7 +320,7 @@ lk.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,fd=ne
  if(f.dataset.f==='recover'){if(fd.get('a').length<8){renderLock(u.pwMin);return}if(fd.get('a')!==fd.get('b')){renderLock(u.pwDiff);return}busy();
   let raw;try{raw=await unseal(await kdf(normCode(fd.get('c')),ub64(vault.rc.salt),vault.rc.it),vault.rc)}catch(x){fails++;waitTo=Date.now()+(fails>2?Math.min(60,2**(fails-2))*1000:0);renderLock(u.rcBad);return}
   const salt=rnd(16);vault.salt=b64(salt);vault.it=PW_IT;vault.wPw=await seal(await kdf(fd.get('a'),salt,PW_IT),raw);await openWith(raw);await kvSet('vault',vault);fails=0;afterUnlock()}});
-function afterUnlock(){locked=false;lk.hidden=true;document.body.classList.remove('locked');lk.innerHTML='';setDay(dkey(new Date()));setView(view);persist();idle()}
+function afterUnlock(){setTimeout(bakNag,1200);locked=false;lk.hidden=true;document.body.classList.remove('locked');lk.innerHTML='';setDay(dkey(new Date()));setView(view);persist();idle()}
 async function lock(){if(locked)return;await saveNow().catch(()=>{});K=null;D=null;locked=true;sh.hidden=true;shMode=null;card.hidden=true;open=null;mkG.innerHTML='';calEl.innerHTML='';syncCmb();
  const t=document.getElementById('toast');t.hidden=true;lkMode='unlock';showLock()}
 /* auto-lock + privacy cover (hides content in the app switcher) */
@@ -330,3 +334,61 @@ function idle(){clearTimeout(idleT);idleT=setTimeout(()=>{if(!locked)lock()},Mat
 (async()=>{try{vault=await kvGet('vault')}catch(e){vault=null}showLock(vault?'unlock':'setup')})();
 const _setLang=setLang;
 if(location.hostname==='localhost')window.__J={segs,jToggle,dayObj,fkey,dkey,save,saveNow,renderCal,kvGet,day,lock,marks:k=>marks(k),get selDay(){return selDay},get locked(){return locked},set autoLock(v){autoLock=v},get shMode(){return shMode}};
+
+/* ---------- backup reminder ---------- */
+function bakNag(){if(!D)return;const n=Object.keys(D.days).length,now=Date.now(),M=864e5;
+ if(n<7||now-(D.bak||0)<30*M||now-(D.bakSnz||0)<3*M)return;const e=document.getElementById('toast');
+ e.innerHTML=`${esc(D.bak?jt('bakT'):jt('bakNever'))}<span class="tact"><button class="tundo" data-b="go">${esc(jt('bakNow'))}</button><button class="tundo ghost" data-b="later">${esc(jt('later'))}</button></span>`;
+ e.hidden=false;clearTimeout(jtT);clearTimeout(toastT);jtT=setTimeout(()=>e.hidden=true,15000);
+ e.onclick=ev=>{const b=ev.target.closest('[data-b]');if(!b)return;e.hidden=true;e.onclick=null;if(b.dataset.b==='go')openSheet('sec');else{D.bakSnz=Date.now();save()}}}
+
+/* ---------- patterns ---------- */
+let patR=90;
+function rangeKeys(r){const all=Object.keys(D.days).filter(k=>marks(k).length).sort();if(r==='all')return all;const from=new Date();from.setHours(0,0,0,0);from.setDate(from.getDate()-r+1);const fk=dkey(from),tk=dkey(new Date());return all.filter(k=>k>=fk&&k<=tk)}
+const fName=f=>{const s=segs[segOf.get(f)];return s.w[L[lang]]||s.w[0]};
+const chip=f=>`<span class="chp"><i style="background:${baseCol(segOf.get(f))}"></i>${esc(fName(f))}</span>`;
+const catN=i=>CATS[i][L[lang]]||CATS[i][0];
+function renderPat(){const u=J[lang],keys=rangeKeys(patR);let body='';
+ if(keys.length<5)body=`<p class="mut">${esc(u.fewData)}</p>`;
+ else{
+  const wd=[...Array(7)].map(()=>({n:0,agg:new Map()}));
+  for(const k of keys){const w=(kdate(k).getDay()+6)%7;wd[w].n++;for(const[f,v]of marks(k))wd[w].agg.set(f,(wd[w].agg.get(f)||0)+(v.s??100))}
+  body+=`<h3>${esc(u.wdays)}</h3><div class="pwd">`+wd.map((x,i)=>{const top=[...x.agg.entries()].sort((a,b)=>b[1]-a[1]).slice(0,3);
+   return`<div class="pwr"><b>${esc(new Date(2024,0,1+i).toLocaleDateString(BCP[lang],{weekday:'short'}))}</b><span class="pch">${top.length?top.map(([f])=>chip(f)).join(''):'<span class="mut">–</span>'}</span><small>${esc(u.days(x.n))}</small></div>`}).join('')+'</div>';
+  const pc=new Map();for(const k of keys){const fs=marks(k).map(([f])=>f).sort().slice(0,14);for(let a=0;a<fs.length;a++)for(let b=a+1;b<fs.length;b++){const p=fs[a]+'|'+fs[b];pc.set(p,(pc.get(p)||0)+1)}}
+  const pairs=[...pc.entries()].filter(x=>x[1]>=2).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  body+=`<h3>${esc(u.together)}</h3>`+(pairs.length?`<div class="ppr">${pairs.map(([p,n])=>{const[a,b]=p.split('|');return`<div>${chip(a)}<span class="pl">+</span>${chip(b)}<small>${esc(u.days(n))}</small></div>`}).join('')}</div>`:`<p class="mut">–</p>`);
+  const months=[...new Set(keys.map(k=>k.slice(0,7)))].slice(-6);
+  body+=`<h3>${esc(u.famMonth)}</h3><div class="pfm">`+months.map(mk=>{const c=Array(8).fill(0);for(const k of keys)if(k.startsWith(mk))for(const[f,v]of marks(k))c[segs[segOf.get(f)].ci]+=(v.s??100);const t=c.reduce((a,b)=>a+b,0)||1;
+   return`<div class="pfr"><small>${esc(kdate(mk+'-01').toLocaleDateString(BCP[lang],{month:'short'}))}</small><span class="stk">${c.map((v,i)=>v?`<i style="flex:${v};background:${PAL[pal].c[i]}" title="${esc(catN(i))} ${Math.round(v/t*100)}%"></i>`:'').join('')}</span></div>`}).join('')+
+   `</div><div class="lg">${CATS.map((c,i)=>`<span><i style="background:${PAL[pal].c[i]}"></i>${esc(catN(i))}</span>`).join('')}</div>`;
+  const st=[...Array(8)].map(()=>({s:0,n:0}));for(const k of keys)for(const[f,v]of marks(k)){const ci=segs[segOf.get(f)].ci;st[ci].s+=(v.s??100);st[ci].n++}
+  body+=`<h3>${esc(u.avgStr)}</h3><div class="fq">`+st.map((x,i)=>x.n?`<div class="fqr"><span class="fqw">${esc(catN(i))}</span><span class="fqb"><i style="width:${Math.min(100,x.s/x.n/3).toFixed(1)}%;background:${PAL[pal].c[i]}"></i></span><span class="fqn">${Math.round(x.s/x.n)}%</span></div>`:'').join('')+'</div>'}
+ sh.setAttribute('aria-label',u.pat);
+ sh.innerHTML=`<div class="shin">${top_(esc(u.pat))}<div class="seg rng">${[[30,u.r30],[90,u.r90],[365,u.r365],['all',u.rAll]].map(([r,l])=>`<button data-r="${r}" aria-pressed="${String(patR)===String(r)}">${esc(l)}</button>`).join('')}</div>${body}</div>`}
+function patClick(b){if(b.dataset.r){patR=b.dataset.r==='all'?'all':+b.dataset.r;renderPat()}}
+
+/* ---------- search: text, feeling (incl. its finer feelings) or feeling family ---------- */
+let fq='',fCat=-1,fSeg=-1;
+const nrm=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function segHit(i){if(fSeg>=0){const t=segs[fSeg];return i===fSeg||segs[i].par.includes(t.w)}if(fCat>=0)return segs[i].ci===fCat;return true}
+function renderFind(full){const u=J[lang],q=nrm(fq.trim()),filt=fCat>=0||fSeg>=0;
+ const sugg=q.length>=2&&fSeg<0?segs.map((s,i)=>i).filter(i=>nrm(segs[i].w[L[lang]]||'').includes(q)).sort((a,b)=>segs[a].r-segs[b].r).slice(0,6):[];
+ const res=[];for(const k of Object.keys(D.days).sort().reverse()){const d=D.days[k],ms=marks(k),hitF=ms.filter(([f])=>segHit(segOf.get(f)));
+  if(filt&&!hitF.length)continue;let snip='';
+  if(q){const texts=[d.n||'',...ms.map(([,v])=>v.c||'')],t=texts.find(x=>nrm(x).includes(q)),wHit=ms.some(([f])=>nrm(fName(f)).includes(q));if(!t&&!wHit)continue;
+   if(t){const p=nrm(t).indexOf(q),a=Math.max(0,p-40);snip=(a?'…':'')+esc(t.slice(a,p))+'<mark>'+esc(t.slice(p,p+q.length))+'</mark>'+esc(t.slice(p+q.length,p+q.length+70))+(p+q.length+70<t.length?'…':'')}}
+  else if(!filt)continue;
+  res.push({k,fs:(filt?hitF:ms).slice(0,6),snip})}
+ const list=(q||filt)?(res.length?`<p class="mut">${esc(u.days(res.length))}</p><div class="frs">${res.slice(0,200).map(r=>`<button class="fres" data-k="${r.k}"><b>${esc(fmtD(r.k,{weekday:'short',day:'numeric',month:'short',year:'numeric'}))}</b><span class="pch">${r.fs.map(([f])=>chip(f)).join('')}</span>${r.snip?`<small>${r.snip}</small>`:''}</button>`).join('')}</div>`:`<p class="mut">${esc(u.noRes)}</p>`):'';
+ if(!full){sh.querySelector('#fsug').innerHTML=sugg.map(i=>`<button class="chp sg" data-s="${i}"><i style="background:${baseCol(i)}"></i>${esc(segs[i].w[L[lang]])}${segs[i].par.length?`<small>${esc(segs[i].par.map(p=>p[L[lang]]||p[0]).join(' › '))}</small>`:''}</button>`).join('');sh.querySelector('#flist').innerHTML=list;return}
+ sh.setAttribute('aria-label',u.find);
+ sh.innerHTML=`<div class="shin">${top_(esc(u.find))}<input id="fin" type="search" autocomplete="off" placeholder="${esc(u.findPh)}" aria-label="${esc(u.find)}" value="${esc(fq)}">
+ ${fSeg>=0?`<div class="fsel">${esc(u.feelF)}: <span class="chp"><i style="background:${baseCol(fSeg)}"></i>${esc(segs[fSeg].w[L[lang]]||segs[fSeg].w[0])}</span><button class="ic" data-x="seg" aria-label="${esc(u.clear)}">${IC.x}</button></div>`:''}
+ <div id="fsug" class="pch"></div><div class="fcat" role="group" aria-label="${esc(u.fam)}">${CATS.map((c,i)=>`<button data-cat="${i}" aria-pressed="${fCat===i}"><i style="background:${PAL[pal].c[i]}"></i>${esc(catN(i))}</button>`).join('')}</div><div id="flist"></div></div>`;
+ renderFind(false)}
+sh.addEventListener('input',e=>{if(e.target.id==='fin'){fq=e.target.value;renderFind(false)}});
+function findClick(b){if(b.dataset.cat!==undefined){const c=+b.dataset.cat;fCat=fCat===c?-1:c;fSeg=-1;renderFind(true);return}
+ if(b.dataset.s!==undefined){fSeg=+b.dataset.s;fCat=-1;fq='';renderFind(true);return}
+ if(b.dataset.x==='seg'){fSeg=-1;renderFind(true);return}
+ if(b.dataset.k){setDay(b.dataset.k);shMode='day';renderSheet()}}

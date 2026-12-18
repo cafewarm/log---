@@ -38,7 +38,11 @@ if not m: sys.exit('menu buttons not found')
 IC_LOCK='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>'
 IC_SH='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8 7.5 9.5 4.3-1.5 7.5-4.9 7.5-9.5V6z"/></svg>'
 IC_CH='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>'
+IC_PAT='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="7" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="17" r="2.5"/><path d="M8.3 8.2 10.6 15M15.7 8.2 13.4 15M8.5 7h7"/></svg>'
+IC_FIND='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg>'
 s=s[:m.start()]+(f'<button class="qbtn" data-j="viz">{IC_CH}${{esc(jt(\'viz\'))}}</button>'
+ f'<button class="qbtn" data-j="pat">{IC_PAT}${{esc(jt(\'pat\'))}}</button>'
+ f'<button class="qbtn" data-j="find">{IC_FIND}${{esc(jt(\'find\'))}}</button>'
  f'<button class="qbtn" data-j="sec">{IC_SH}${{esc(jt(\'sec\'))}}</button>'
  f'<button class="qbtn" data-j="lock">{IC_LOCK}${{esc(jt(\'lockNow\'))}}</button>')+s[m.end():]
 rep("if(b.dataset.quiz){closePop();openQuiz();return}if(b.dataset.favs){closePop();openFavs();return}",
